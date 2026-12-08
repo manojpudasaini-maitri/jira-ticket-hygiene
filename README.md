@@ -1,5 +1,7 @@
 # jira-ticket-hygiene
 
+[![skills.sh](https://skills.sh/b/manojpudasaini-maitri/jira-ticket-hygiene)](https://skills.sh/manojpudasaini-maitri/jira-ticket-hygiene)
+
 A skill that keeps Jira tickets accurate for engineers and project managers. It works with any agent that supports skills, and comes with optional reminder hooks for Claude Code.
 
 What it does:
