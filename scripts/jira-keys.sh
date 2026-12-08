@@ -10,7 +10,7 @@
 extract_keys() {
   local text=$1 found alts
   if [ -n "${JIRA_PROJECT_KEYS:-}" ]; then
-    alts=$(printf '%s' "$JIRA_PROJECT_KEYS" | tr ', \t' '\n\n\n' | sed 's/[^A-Za-z0-9_]//g' | grep -v '^$' | paste -sd'|' -)
+    alts=$(printf '%s' "$JIRA_PROJECT_KEYS" | tr -c '[:alnum:]_' '\n' | grep -v '^$' | paste -sd'|' -)
     [ -z "$alts" ] && return 0
     found=$(printf '%s\n' "$text" \
       | grep -oiE "(^|[^A-Za-z0-9])($alts)-[0-9]+" \

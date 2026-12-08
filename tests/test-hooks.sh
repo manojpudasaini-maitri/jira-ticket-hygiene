@@ -2,6 +2,7 @@
 # Tests for the hook scripts. Needs bash, jq, grep, awk.
 # Run: bash tests/test-hooks.sh
 # Prints one line per case and exits non-zero if any case fails.
+# shellcheck disable=SC2016 # test commands are literal strings, never expanded
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 # Cases set their own allowlist; ignore the one in your environment.
@@ -114,7 +115,7 @@ check "bad JSON: silent, exit 0" "silent" "$out$( [ $rc = 0 ] || echo "rc=$rc")"
 out=$(jq -n '{prompt:"ABC-1"}' | env PATH=/nonexistent /bin/bash scripts/ticket-key-reminder.sh); rc=$?
 check "no jq: silent, exit 0" "silent" "$out$( [ $rc = 0 ] || echo "rc=$rc")"
 for f in scripts/*.sh; do
-  bash -n "$f" && check "syntax $f" "silent" "" || check "syntax $f" "silent" "syntax error"
+  if bash -n "$f"; then check "syntax $f" "silent" ""; else check "syntax $f" "silent" "syntax error"; fi
 done
 
 echo "== $pass passed, $fail failed"

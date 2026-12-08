@@ -7,7 +7,7 @@
 # jira-keys.sh).
 
 command -v jq >/dev/null 2>&1 || exit 0
-# shellcheck source=jira-keys.sh
+# shellcheck source-path=SCRIPTDIR source=jira-keys.sh
 . "$(dirname "${BASH_SOURCE[0]}")/jira-keys.sh" 2>/dev/null || exit 0
 
 input=$(cat)

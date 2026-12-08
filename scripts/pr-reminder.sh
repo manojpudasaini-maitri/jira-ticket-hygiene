@@ -21,7 +21,7 @@
 # key" wording. Prints nothing otherwise. Always exits 0 so it never blocks.
 
 command -v jq >/dev/null 2>&1 || exit 0
-# shellcheck source=jira-keys.sh
+# shellcheck source-path=SCRIPTDIR source=jira-keys.sh
 . "$(dirname "${BASH_SOURCE[0]}")/jira-keys.sh" 2>/dev/null || exit 0
 
 input=$(cat)
@@ -50,6 +50,7 @@ bare=$(printf '%s\n' "$cmd" | awk -v q="'" '
   }')
 
 # Every gh/glab call of interest at a command position, with its arguments.
+# shellcheck disable=SC2016 # a literal regex: the $ and backticks are meant
 calls=$(printf '%s\n' "$bare" \
   | grep -oE '(^|[;&|({`])[[:space:]]*((if|then|else|elif|do|while|until|time|command|exec|env|nohup|!)[[:space:]]+|timeout[[:space:]]+[0-9.]+[smhd]?[[:space:]]+|[A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*[[:space:]]+)*([^[:space:];&|()`]*/)?(gh[[:space:]]+pr[[:space:]]+(create|new|ready|merge)|glab[[:space:]]+mr[[:space:]]+(create|new|merge|update))([[:space:]][^;&|)`]*)?')
 [ -z "$calls" ] && exit 0
