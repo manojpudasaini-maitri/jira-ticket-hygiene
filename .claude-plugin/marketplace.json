@@ -1,0 +1,14 @@
+{
+  "name": "jira-ticket-hygiene",
+  "description": "A skill, with optional reminder hooks, that keeps Jira tickets accurate for engineers and project managers.",
+  "owner": {
+    "name": "Manoj Pudasaini"
+  },
+  "plugins": [
+    {
+      "name": "jira-ticket-hygiene",
+      "source": "./",
+      "description": "Keeps Jira tickets accurate for engineers and project managers, with optional reminder hooks for Claude Code."
+    }
+  ]
+}

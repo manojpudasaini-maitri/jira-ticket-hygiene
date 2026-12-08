@@ -1,0 +1,14 @@
+{
+  "name": "jira-ticket-hygiene",
+  "version": "1.0.0",
+  "description": "Keeps Jira tickets accurate for engineers and project managers: status by evidence, required fields, releases and hotfixes, stand-up prep and board audits. Hooks remind the agent to update the ticket after pull request commands and when a prompt names a ticket key.",
+  "author": {
+    "name": "Manoj Pudasaini"
+  },
+  "network": {
+    "hosts": []
+  },
+  "license": "MIT",
+  "repository": "https://github.com/manojpudasaini-maitri/jira-ticket-hygiene",
+  "homepage": "https://github.com/manojpudasaini-maitri/jira-ticket-hygiene"
+}
